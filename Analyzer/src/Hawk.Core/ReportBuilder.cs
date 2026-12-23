@@ -330,6 +330,7 @@ public static class ReportBuilder
     // --------------------------------------------------------------- chrome
     private static void Head(StringBuilder sb, string host, string caseNo) => sb.Append($$"""
         <!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+        <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
         <title>Hawk IR Report — {{Enc(host)}}</title>
         <style>
           :root{--bg:#0f1320;--card:#161c2c;--line:#2a3450;--txt:#dbe2f0;--dim:#8b95ad;--accent:#4da3ff;

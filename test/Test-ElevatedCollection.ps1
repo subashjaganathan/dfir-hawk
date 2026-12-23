@@ -20,7 +20,7 @@ param()
 $ErrorActionPreference = 'Continue'
 $Suite  = Resolve-Path (Join-Path $PSScriptRoot '..')
 $dotnet = if (Test-Path 'C:\Program Files\dotnet\dotnet.exe') { 'C:\Program Files\dotnet\dotnet.exe' } else { 'dotnet' }
-$hawkDll = Join-Path $Suite 'Analyzer\src\Hawk.Analyzer\bin\Debug\net8.0-windows\hawk.dll'
+$hawkDll = Join-Path $Suite 'Analyzer\src\Hawk.Analyzer\bin\Debug\net10.0-windows\hawk.dll'
 
 $isAdmin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole('Administrators')
 if (-not $isAdmin) {

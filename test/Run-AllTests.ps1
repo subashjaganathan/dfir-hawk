@@ -4,7 +4,7 @@
 
     Gates:
       1. PowerShell parse-lint  - every collector module + runtime script parses.
-      2. Build                  - the .NET 8 analyzer compiles (Debug).
+      2. Build                  - the .NET 10 analyzer compiles (Debug).
       3. Test-Modules           - all collector modules execute on this host.
       4. Raw parsers            - build a synthetic .hawk, import it, assert the
                                   EVTX/prefetch/shimcache/amcache parsers ran.
@@ -21,7 +21,7 @@ $ErrorActionPreference = 'Continue'
 $Suite  = Resolve-Path (Join-Path $PSScriptRoot '..')
 $dotnet = if (Test-Path 'C:\Program Files\dotnet\dotnet.exe') { 'C:\Program Files\dotnet\dotnet.exe' } else { 'dotnet' }
 $proj   = Join-Path $Suite 'Analyzer\src\Hawk.Analyzer\Hawk.Analyzer.csproj'
-$dll    = Join-Path $Suite 'Analyzer\src\Hawk.Analyzer\bin\Debug\net8.0-windows\hawk.dll'
+$dll    = Join-Path $Suite 'Analyzer\src\Hawk.Analyzer\bin\Debug\net10.0-windows\hawk.dll'
 $fails  = 0
 function Section($t) { Write-Host "`n=== $t ===" -ForegroundColor Cyan }
 

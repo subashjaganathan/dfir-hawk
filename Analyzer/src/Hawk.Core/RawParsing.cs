@@ -5,7 +5,7 @@ namespace Hawk.Core;
 /// <summary>
 /// A parser for raw acquired artifacts (EVTX, prefetch, hives, ...) found in
 /// the extracted session's raw/ tree. Implementations live in Hawk.Parsers
-/// (net8.0-windows); Hawk.Core stays platform-neutral, so the importer
+/// (net10.0-windows); Hawk.Core stays platform-neutral, so the importer
 /// receives parsers by injection rather than referencing them.
 /// </summary>
 public interface IRawArtifactParser
