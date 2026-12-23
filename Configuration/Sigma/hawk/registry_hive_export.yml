@@ -1,0 +1,19 @@
+title: SAM, SECURITY or SYSTEM Hive Saved With Reg.exe
+id: 5a0c2f0e-6f0f-4c63-9d52-0b7a1f2c9103
+status: experimental
+description: Hives that hold password hashes copied to a file.
+author: Subash J (DFIR Hawk)
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    image:
+        Image|endswith: '\reg.exe'
+    action:
+        CommandLine|contains: [' save ', ' export ']
+    hive:
+        CommandLine|contains: ['hklm\sam', 'hklm\security', 'hklm\system', 'hkey_local_machine\sam', 'hkey_local_machine\security', 'hkey_local_machine\system']
+    condition: all of them
+falsepositives: [Forensic collection tools, including this one when raw access fails]
+level: high
+tags: [attack.credential-access, attack.t1003.002]

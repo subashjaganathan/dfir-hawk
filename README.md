@@ -53,7 +53,7 @@ one of its layers. The table tracks what is implemented versus planned.
 | 03 MCP tool server | Sandboxed forensic MCP tools for AI | Planned (parsers exist as analyzer libraries today) |
 | 03.5 RAG / anomaly | Vector store, outlier detection | Planned |
 | 04 DLP + AI | Local-first (Ollama) / cloud fallback, hard-fail DLP | Planned |
-| 05 Analysis | Timeline, memory, threat-hunt, MRI, ATT&CK | **Done** - MRI + ATT&CK findings + Volatility3 memory; YARA/Sigma planned |
+| 05 Analysis | Timeline, memory, threat-hunt, MRI, ATT&CK | **Done** - MRI + ATT&CK findings + Volatility3 memory + Sigma rules; YARA planned |
 | 06 Reporting | STIX 2.1, court-ready, regulatory, exec summary | Partial - self-contained HTML report; STIX/regulatory planned |
 | 07 Deployment | Local / air-gapped container / distributed | Partial - single-file + folder collector; container/distributed planned |
 | Perimeter | Auth, Vault, WORM audit, RBAC, SBOM | Planned |
@@ -274,6 +274,7 @@ hawk report   <hawk.db|session> [-o f]  self-contained HTML report
 | **MRI scoring** | Trust ladder first; identity rules skipped for trusted binaries, behavioral rules always run. Per-item graduated score + band (trusted/low/medium/high/critical). Host-role aware. |
 | **Event/artifact rules** | Log cleared, Defender detections/RTP-off, suspicious service install, encoded-PS task, script-block convergence, brute-force/password-spray, **lateral movement** (remote/external logons), **injected memory** (private RWX in unsigned procs), **recycle-bin executable deletion**, **API-hidden scheduled tasks** (raw XML), **deleted executables** (`$MFT`), **Kerberoasting** (4769 RC4 SPN sweep), **account creation / privileged-group adds** (converging to critical when both hit within 24h), **audit policy weakened** (4719), **web-shell and malicious-document process trees**, **LSASS dumping** (command lines + Sysmon 10 memory reads), **LOLBin download/execute**, **`$MFT` timestomping** (`$SI` vs `$FN`). All false-positive-resistant (convergence + trust gating); every finding carries its MITRE ATT&CK technique. |
 | **IOC matching** | IP/domain/hash indicators from `Configuration/IOC` -> critical findings. |
+| **Sigma rules** | Standard [Sigma](https://sigmahq.io) rules from `Configuration/Sigma`, run offline against the imported event logs (Security 4688 and Sysmon for process rules). Rules that cannot be evaluated exactly are skipped and reported, never guessed. |
 | **Output** | WebView2 UI (worklist, findings, persistence, network, timeline w/ pivot, event logs, execution evidence) + portable HTML report. Timeline includes process/network/persistence/logon/EVTX, plus BAM execution, recent-file access, recycle-bin deletions, and USN file-system changes. |
 
 ### Trust data (optional, recommended)
@@ -283,6 +284,7 @@ hawk report   <hawk.db|session> [-o f]  self-contained HTML report
 - `hawk baseline create <gold-image.hawk>` -> org baseline (exact-match trust).
 - `Configuration/Whitelist/known-bad-md5.txt` -> forces MALICIOUS verdict.
 - `Configuration/IOC/*.csv|json|txt` -> IOC indicators (see `IOC/README.md`).
+- `Configuration/Sigma/**/*.yml` -> detection rules (see `Sigma/README.md`).
 
 ---
 

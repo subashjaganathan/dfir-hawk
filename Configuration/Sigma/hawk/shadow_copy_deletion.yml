@@ -1,0 +1,19 @@
+title: Shadow Copies Deleted
+id: 5a0c2f0e-6f0f-4c63-9d52-0b7a1f2c9101
+status: experimental
+description: Volume shadow copies removed from the command line, a common step before ransomware encrypts files.
+author: Subash J (DFIR Hawk)
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    vssadmin:
+        Image|endswith: '\vssadmin.exe'
+        CommandLine|contains|all: ['delete', 'shadows']
+    wmic:
+        Image|endswith: '\wmic.exe'
+        CommandLine|contains|all: ['shadowcopy', 'delete']
+    condition: 1 of them
+falsepositives: [Backup software that rotates its own snapshots]
+level: high
+tags: [attack.impact, attack.t1490]

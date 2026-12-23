@@ -28,7 +28,7 @@ public class EvtxParser : IRawArtifactParser
         ["Application"] = [1000, 1001, 1002],   // app crash/hang/WER — exploitation evidence
         ["Microsoft-Windows-PowerShell/Operational"] = [4103, 4104],
         ["Microsoft-Windows-Windows Defender/Operational"] = [1006, 1116, 1117, 1118, 1119, 5001, 5007, 5010, 5012],
-        ["Microsoft-Windows-Sysmon/Operational"] = [1, 3, 6, 7, 8, 10, 11, 12, 13, 22, 25],
+        ["Microsoft-Windows-Sysmon/Operational"] = [1, 3, 6, 7, 8, 10, 11, 12, 13, 14, 15, 17, 18, 22, 23, 25, 26],
         ["Microsoft-Windows-TaskScheduler/Operational"] = [106, 140, 141, 200, 201],
         ["Microsoft-Windows-TerminalServices-LocalSessionManager/Operational"] = [21, 22, 24, 25],
         ["Microsoft-Windows-WMI-Activity/Operational"] = [5857, 5859, 5860, 5861],

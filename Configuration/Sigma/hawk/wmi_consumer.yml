@@ -1,0 +1,18 @@
+title: Permanent WMI Event Consumer Registered
+id: 5a0c2f0e-6f0f-4c63-9d52-0b7a1f2c9104
+status: experimental
+description: A command or script consumer bound to a WMI filter, which survives reboots without a file in autoruns.
+author: Subash J (DFIR Hawk)
+logsource:
+    product: windows
+    service: wmi
+detection:
+    selection:
+        EventID: 5861
+    consumer:
+        - 'CommandLineEventConsumer'
+        - 'ActiveScriptEventConsumer'
+    condition: selection and consumer
+falsepositives: [Systems management agents]
+level: high
+tags: [attack.persistence, attack.t1546.003]

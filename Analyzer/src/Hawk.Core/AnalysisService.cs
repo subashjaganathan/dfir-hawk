@@ -39,6 +39,7 @@ public static class AnalysisService
         engine.ScoreProcesses(conn, role);
         engine.ScorePersistence(conn, role);
         EventScorer.Score(conn, progress);
+        SigmaEngine.Match(conn, progress);
         IocMatcher.Match(conn, progress);
 
         using (var stat = conn.CreateCommand())
