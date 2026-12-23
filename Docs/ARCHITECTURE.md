@@ -7,7 +7,7 @@ Original, clean-room implementation.
 ┌─────────────────────────────────────────────────────────────────────┐
 │ ANALYST MACHINE                                                     │
 │                                                                     │
-│  Hawk Analyzer (hawk.exe — .NET 8, single file)                     │
+│  Hawk Analyzer (hawk.exe — .NET 10, single file)                     │
 │  ├── Collector Builder UI  → generates portable collector package   │
 │  ├── Session Importer      → .hawk → SQLite (hawk.db)               │
 │  ├── Parser Engine         → EVTX / Prefetch / Shimcache / Amcache  │

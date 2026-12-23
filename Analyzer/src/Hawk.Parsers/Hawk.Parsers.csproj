@@ -2,8 +2,8 @@
 
   <PropertyGroup>
     <!-- Windows-only: EventLogReader (EVTX) and ntdll decompression (prefetch).
-         Hawk.Core stays net8.0; parsers are injected into the importer. -->
-    <TargetFramework>net8.0-windows</TargetFramework>
+         Hawk.Core stays net10.0; parsers are injected into the importer. -->
+    <TargetFramework>net10.0-windows</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
@@ -12,7 +12,7 @@
   <ItemGroup>
     <PackageReference Include="ManagedEsent" Version="2.0.0" />
     <ProjectReference Include="..\Hawk.Core\Hawk.Core.csproj" />
-    <PackageReference Include="System.Diagnostics.EventLog" Version="8.0.1" />
+    <PackageReference Include="System.Diagnostics.EventLog" Version="10.0.16" />
   </ItemGroup>
 
   <ItemGroup>

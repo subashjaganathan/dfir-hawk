@@ -582,7 +582,7 @@ public static class AnalysisService
         {
             envRoot == null ? null : Path.Combine(envRoot, sub),
             Path.Combine(exeDir, "Configuration", sub),
-            // repo layout fallback: Analyzer/src/Hawk.Analyzer/bin/<cfg>/net8.0-windows → HawkSuite
+            // repo layout fallback: Analyzer/src/Hawk.Analyzer/bin/<cfg>/net10.0-windows → HawkSuite
             Path.Combine(exeDir, "..", "..", "..", "..", "..", "..", "Configuration", sub),
         };
         return candidates.Where(c => c != null).Select(c => Path.GetFullPath(c!)).FirstOrDefault(Directory.Exists);

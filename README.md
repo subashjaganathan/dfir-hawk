@@ -13,7 +13,7 @@ RAG, hard-fail DLP, local-first AI, and court-ready reporting.
 ### Available now - Windows collection & analysis engine (Component 1)
 
 A dependency-free PowerShell **collector** that produces a sealed `.hawk`
-evidence session, and a .NET 8 **analyzer** (`hawk.exe`) that imports it, scores
+evidence session, and a .NET 10 **analyzer** (`hawk.exe`) that imports it, scores
 artifacts with a false-positive-resistant Malware Risk Index (MRI), parses raw
 forensic artifacts (EVTX/prefetch/shimcache/amcache/`$MFT`/`$UsnJrnl`/SRUM), runs
 an optional Volatility3 memory hand-off, matches IOCs, tags findings with MITRE
@@ -144,7 +144,7 @@ Hawk Collector (PowerShell 5.1) on the target host:
     $UsnJrnl acquired via VSS; collection only, no analysis
   - output: one sealed .hawk session (ZIP + per-file SHA256)
 
-hawk.exe (analyzer, .NET 8) on the analyst workstation:
+hawk.exe (analyzer, .NET 10) on the analyst workstation:
   - imports the .hawk into a SQLite session database
   - MRI trust-ladder scoring
   - raw parsers: EVTX, prefetch, shimcache, amcache, MFT, USN, SRUM
